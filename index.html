@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản Lý Đầu Máy Diesel v6.3 - Triệu Việt Phương</title>
+    <title>Quản Lý Đầu Máy Diesel v6.6 - Triệu Việt Phương</title>
 
     <meta name="author" content="Triệu Việt Phương">
     <meta name="copyright" content="© 2026 Triệu Việt Phương. All rights reserved.">
@@ -53,22 +53,11 @@
                         <p id="cloudStatusText" class="text-[10px] text-indigo-200">Đang kết nối…</p>
                     </div>
                 </div>
-                <div class="relative">
-                    <button id="menuBtn" type="button" aria-label="Menu" class="bg-indigo-700 hover:bg-indigo-600 w-10 h-10 rounded-lg text-xl font-bold shadow">⋮</button>
-                    <div id="menuPanel" class="hidden absolute right-0 top-full mt-1 w-60 bg-white text-gray-800 rounded-xl shadow-2xl border overflow-hidden z-50">
-                        <p id="menuUser" class="px-3 py-2 text-[11px] text-gray-500 bg-gray-50 border-b truncate"></p>
-                        <button data-menu="export" class="w-full text-left px-3 py-2.5 text-xs font-semibold hover:bg-indigo-50">📊 Xuất báo cáo Excel</button>
-                        <button data-menu="status" class="admin-only hidden w-full text-left px-3 py-2.5 text-xs font-semibold hover:bg-indigo-50">⚙️ Cài đặt cấp trạng thái</button>
-                        <button data-menu="trash" id="menuTrash" class="admin-only hidden w-full text-left px-3 py-2.5 text-xs font-semibold hover:bg-indigo-50">🗑️ Hiện đầu máy đã xóa</button>
-                        <button data-menu="cleanempty" class="admin-only hidden w-full text-left px-3 py-2.5 text-xs font-semibold hover:bg-indigo-50">🧹 Dọn nhật ký trống / tự sinh</button>
-                        <button data-menu="backup" class="admin-only hidden w-full text-left px-3 py-2.5 text-xs font-semibold hover:bg-indigo-50">💾 Sao lưu / Khôi phục (JSON)</button>
-                        <button data-menu="logout" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 border-t">🚪 Đăng xuất</button>
-                    </div>
-                </div>
+                <p id="menuUser" class="text-[10px] text-indigo-200 text-right truncate max-w-[35%] shrink-0"></p>
             </div>
         </header>
 
-        <main class="container mx-auto px-3 py-4 max-w-6xl flex-grow pb-28">
+        <main class="container mx-auto px-3 py-4 max-w-6xl flex-grow">
 
             <div id="backupBanner" class="hidden mb-3 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs items-center justify-between gap-2">
                 <span id="backupBannerText"></span>
@@ -108,11 +97,30 @@
             <div id="locoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </main>
 
-        <!-- Nút thêm nổi -->
-        <button id="addBtn" type="button" aria-label="Thêm đầu máy" class="fixed bottom-5 right-4 z-40 w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-3xl font-bold shadow-xl">+</button>
+        <!-- Thanh công cụ dưới màn hình -->
+        <nav id="toolbar" class="fixed bottom-0 inset-x-0 z-40 bg-white border-t shadow-[0_-2px_10px_rgba(0,0,0,0.08)]" style="padding-bottom: env(safe-area-inset-bottom)">
+            <div class="max-w-lg mx-auto flex items-stretch">
+            <button type="button" data-menu="export" class="flex-1 min-w-0 flex flex-col items-center justify-end gap-0.5 py-2 text-[11px] font-semibold text-gray-600 active:bg-indigo-50">
+                <span class="text-xl leading-6">📊</span><span class="truncate">Báo cáo</span>
+            </button>
+            <button type="button" data-menu="status" class="admin-only hidden flex-1 min-w-0 flex flex-col items-center justify-end gap-0.5 py-2 text-[11px] font-semibold text-gray-600 active:bg-indigo-50">
+                <span class="text-xl leading-6">⚙️</span><span class="truncate">Danh mục</span>
+            </button>
+            <button type="button" id="addBtn" aria-label="Thêm đầu máy" class="flex-1 min-w-0 flex flex-col items-center justify-end gap-0.5 py-2 text-[11px] font-bold text-blue-700">
+                <span class="-mt-6 w-12 h-12 rounded-full bg-blue-600 text-white text-3xl leading-none flex items-center justify-center shadow-lg border-4 border-white">+</span><span>Thêm máy</span>
+            </button>
+            <button type="button" data-menu="backup" class="admin-only hidden flex-1 min-w-0 flex flex-col items-center justify-end gap-0.5 py-2 text-[11px] font-semibold text-gray-600 active:bg-indigo-50">
+                <span class="text-xl leading-6">💾</span><span class="truncate">Sao lưu</span>
+            </button>
+            <button type="button" data-menu="logout" class="flex-1 min-w-0 flex flex-col items-center justify-end gap-0.5 py-2 text-[11px] font-semibold text-gray-600 active:bg-indigo-50">
+                <span class="text-xl leading-6">🚪</span><span class="truncate">Đăng xuất</span>
+            </button>
+            </div>
+        </nav>
 
-        <footer class="bg-white border-t py-3 text-center text-[11px] text-gray-500 shadow-inner">
-            <p>Hệ thống Quản lý Đầu máy Diesel (v6.4) | Bản quyền © 2026 thuộc về <strong class="text-indigo-900">Triệu Việt Phương</strong>.</p>
+
+        <footer class="bg-white border-t pt-3 pb-24 text-center text-[11px] text-gray-500 shadow-inner">
+            <p>Hệ thống Quản lý Đầu máy Diesel (v6.6) | Bản quyền © 2026 thuộc về <strong class="text-indigo-900">Triệu Việt Phương</strong>.</p>
         </footer>
     </div>
 
@@ -162,6 +170,7 @@
                     <label class="block text-[10px] font-semibold text-gray-700 mb-1">Nội dung bảo dưỡng / Lỗi sửa:</label>
                     <textarea id="uNote" rows="3" maxlength="1000" placeholder="Nội dung công việc, nguyên nhân, địa điểm..." class="w-full px-2.5 py-1.5 border rounded text-xs"></textarea>
                     <div id="noteChips" class="flex flex-wrap gap-1 mt-1"></div>
+                    <button type="button" data-faults class="mt-1.5 text-[11px] font-bold text-indigo-600">🔧 Danh sách hư hỏng thường gặp</button>
                 </div>
                 <div id="uImgWrap" class="mb-3 pt-1 border-t">
                     <label class="block text-[10px] font-semibold text-gray-700 mb-1">📷 Ảnh đính kèm (tùy chọn):</label>
@@ -216,6 +225,7 @@
     <div id="statusModal" class="modal-backdrop fixed inset-0 bg-black/60 hidden items-center justify-center p-3 z-50">
         <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] flex flex-col">
             <h3 class="text-base font-bold text-indigo-900 mb-1">⚙️ Cấp trạng thái</h3>
+            <button type="button" data-faults class="w-full mb-2 py-2 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-lg text-xs font-bold">🔧 Hư hỏng thường gặp →</button>
             <p class="text-xs text-gray-500 mb-3">Mỗi cấp thuộc một nhóm để thống kê chính xác (không còn đoán theo ký tự).</p>
             <form id="sForm" class="space-y-2 mb-3 bg-gray-50 p-2 rounded-lg border">
                 <input type="hidden" id="sEditing" value="">
@@ -235,6 +245,24 @@
             <div id="sList" class="flex-1 overflow-y-auto space-y-1.5 border p-2 rounded-lg bg-gray-50 mb-3"></div>
             <div class="flex justify-end pt-2 border-t">
                 <button type="button" data-close="statusModal" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HƯ HỎNG THƯỜNG GẶP -->
+    <div id="faultModal" class="modal-backdrop fixed inset-0 bg-black/60 hidden items-center justify-center p-3 z-[65]">
+        <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] flex flex-col">
+            <h3 class="text-base font-bold text-indigo-900 mb-1">🔧 Hư hỏng thường gặp</h3>
+            <p class="text-xs text-gray-500 mb-3">Số lần = số bản ghi nhật ký có nhắc đến tên hư hỏng.</p>
+            <form id="fForm" class="admin-only hidden mb-3">
+                <div class="flex gap-2">
+                    <input type="text" id="fName" required maxlength="80" autocomplete="off" placeholder="Nhập tên hư hỏng" class="flex-1 min-w-0 px-2.5 py-2 border rounded text-sm">
+                    <button type="submit" class="bg-indigo-600 text-white px-4 rounded text-xs font-bold">➕ Thêm</button>
+                </div>
+            </form>
+            <div id="fList" class="flex-1 overflow-y-auto space-y-1.5 border p-2 rounded-lg bg-gray-50 mb-3 min-h-[6rem]"></div>
+            <div class="flex justify-end pt-2 border-t">
+                <button type="button" data-close="faultModal" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold">Đóng</button>
             </div>
         </div>
     </div>
@@ -578,6 +606,10 @@
             });
             if (stats.statuses) chunks.push({ label: 'Cấp trạng thái', updates: su });
 
+            const fa = d.faults && typeof d.faults === 'object' ? d.faults : {}, fu = {};
+            Object.keys(fa).forEach(k => { if (validKey(k) && fa[k] && typeof fa[k].name === 'string') fu[`${R}/faults/${k}/name`] = fa[k].name.slice(0, 80); });
+            if (Object.keys(fu).length) chunks.push({ label: 'Hư hỏng thường gặp', updates: fu });
+
             const locs = d.locomotives && typeof d.locomotives === 'object' ? d.locomotives : {};
             const hists = d.histories && typeof d.histories === 'object' ? d.histories : {};
             const imgs = d.images && typeof d.images === 'object' ? d.images : {};
@@ -635,15 +667,35 @@
         let currentUser = null, isAdmin = false, dataLoaded = false, isOnline = true;
         let locos = [];
         let statusConfigs = DEFAULT_STATUSES.map((s, i) => ({ ...s, order: i }));
-        let selectedCategory = 'ALL', showDeleted = false, lastFiltered = [];
+        let selectedCategory = 'ALL', lastFiltered = [];
         let activeLocoId = null, editingHistId = null, histList = [], updMode = 'status';
         let img = { action: 'keep', data: '' };
         let refs = {}, histRef = null, seededStatuses = false, statusSig = '';
         let serverOffset = 0;
+        let fromCache = false, histAll = {}, faults = [], faultsDenied = false;
 
         function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
         function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } }
         let seen = lsGet('qldm_seen', null);
+
+        // ---- Bản lưu trên máy để xem khi mất mạng ----
+        const CACHE_KEYS = ['meta', 'locos', 'status', 'hist', 'faults'].map(k => 'qldm_c_' + k);
+        function clearCache() { CACHE_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }); histAll = {}; faults = []; }
+        function updateCloudStatus() {
+            const el = $('cloudStatusText');
+            if (isOnline) { el.textContent = '🟢 Đã kết nối đám mây (Realtime)'; el.className = 'text-[10px] text-emerald-300 font-semibold'; return; }
+            const t = (lsGet('qldm_c_meta', {}) || {}).at;
+            el.textContent = '🔴 Ngoại tuyến' + (t ? ' · dữ liệu lúc ' + new Date(t).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
+            el.className = 'text-[10px] text-red-300 font-semibold';
+        }
+        function touchCache() { const m = lsGet('qldm_c_meta', null); if (m) { m.at = Date.now(); lsSet('qldm_c_meta', m); } }
+        function loadCache() {
+            histAll = lsGet('qldm_c_hist', {}); faults = lsGet('qldm_c_faults', []);
+            const st = lsGet('qldm_c_status', null); if (st && st.length) statusConfigs = st;
+            const l = lsGet('qldm_c_locos', null);
+            if (l) { locos = l; dataLoaded = true; fromCache = true; }
+            populateStatusSelects(); refreshSeriesFilter(); renderChips(); render();
+        }
 
         function userName() { return currentUser ? (currentUser.displayName || (currentUser.email || '').split('@')[0] || 'Người dùng') : ''; }
         function isoToday() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -658,7 +710,7 @@
         function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
         // ---- Modal ----
-        const MODAL_ORDER = ['imageModal', 'updateModal', 'backupModal', 'exportModal', 'statusModal', 'addModal', 'historyModal'];
+        const MODAL_ORDER = ['imageModal', 'faultModal', 'updateModal', 'backupModal', 'exportModal', 'statusModal', 'addModal', 'historyModal'];
         function openModal(id) { const m = $(id); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeModal(id) {
             const m = $(id); m.classList.add('hidden'); m.classList.remove('flex');
@@ -669,7 +721,6 @@
             const closer = e.target.closest('[data-close]');
             if (closer) { closeModal(closer.dataset.close); return; }
             if (e.target.classList && e.target.classList.contains('modal-backdrop')) closeModal(e.target.id);
-            if (!e.target.closest('#menuPanel') && !e.target.closest('#menuBtn')) $('menuPanel').classList.add('hidden');
         });
         document.addEventListener('keydown', e => {
             if (e.key !== 'Escape') return;
@@ -681,6 +732,7 @@
         function guardWrite() {
             if (!currentUser) { toast('Chưa đăng nhập', 'error'); return false; }
             if (!dataLoaded) { toast('Đang tải dữ liệu, vui lòng đợi giây lát…', 'error'); return false; }
+            if (fromCache) { toast(isOnline ? 'Đang tải dữ liệu mới, vui lòng đợi giây lát…' : 'Đang xem dữ liệu đã lưu, cần có mạng để thay đổi', 'error'); return false; }
             return true;
         }
         // Chỉ ghi đúng các đường dẫn thay đổi (multi-path update) - không bao giờ ghi đè cả cây
@@ -697,9 +749,7 @@
         db.ref('.info/serverTimeOffset').on('value', s => { serverOffset = s.val() || 0; });
         db.ref('.info/connected').on('value', snap => {
             isOnline = snap.val() === true;
-            const el = $('cloudStatusText');
-            if (isOnline) { el.textContent = '🟢 Đã kết nối đám mây (Realtime)'; el.className = 'text-[10px] text-emerald-300 font-semibold'; }
-            else { el.textContent = '🔴 Ngoại tuyến'; el.className = 'text-[10px] text-red-300 font-semibold animate-pulse'; }
+            updateCloudStatus();
         });
 
         // =====================================================================
@@ -726,21 +776,42 @@
 
         auth.onAuthStateChanged(async user => {
             if (!user) {
-                currentUser = null; isAdmin = false; dataLoaded = false; locos = [];
-                stopListeners();
+                currentUser = null; isAdmin = false; dataLoaded = false; fromCache = false; locos = [];
+                stopListeners(); clearCache();
                 $('appView').classList.add('hidden'); $('appView').classList.remove('flex');
                 $('loginView').classList.remove('hidden');
                 $('loginPass').value = '';
                 return;
             }
             currentUser = user;
-            try { isAdmin = (await db.ref('admins/' + user.uid).once('value')).val() === true; } catch (e) { isAdmin = false; }
+            // Không chờ máy chủ mới mở app: dùng quyền đã lưu, rồi cập nhật khi có mạng
+            let meta = lsGet('qldm_c_meta', null);
+            if (!meta || meta.uid !== user.uid) { clearCache(); meta = { uid: user.uid, admin: false }; lsSet('qldm_c_meta', meta); }
+            isAdmin = meta.admin === true;
             $('loginView').classList.add('hidden');
             $('appView').classList.remove('hidden'); $('appView').classList.add('flex');
-            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
-            $('menuUser').textContent = `${userName()}${isAdmin ? ' · Quản trị' : ''} (${user.email || ''})`;
+            applyRole(); loadCache(); updateCloudStatus();
             startListeners();
+            db.ref('admins/' + user.uid).once('value').then(s => s.val() === true, () => false).then(admin => {
+                if (currentUser !== user) return;
+                isAdmin = admin;
+                lsSet('qldm_c_meta', { ...lsGet('qldm_c_meta', {}), uid: user.uid, admin });
+                applyRole(); seedStatuses(); render(); checkBackupReminder();
+            });
         });
+        function applyRole() {
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
+            $('menuUser').textContent = `${userName()}${isAdmin ? ' · Quản trị' : ''}`;
+        }
+        // Ghi bộ cấp mặc định lên đám mây nếu máy chủ xác nhận là chưa có
+        let statusMissing = false;
+        function seedStatuses() {
+            if (!statusMissing || !isAdmin || seededStatuses) return;
+            seededStatuses = true;
+            const up = {};
+            DEFAULT_STATUSES.forEach((s, i) => { up[`${ROOT}/statusConfigs/${safeKey(s.key)}`] = { ...s, order: i }; });
+            db.ref().update(up).catch(() => {});
+        }
 
         function startListeners() {
             stopListeners();
@@ -748,7 +819,8 @@
             refs.locos.on('value', snap => {
                 const v = snap.val() || {};
                 locos = Object.keys(v).map(id => ({ id, ...v[id] }));
-                dataLoaded = true;
+                dataLoaded = true; fromCache = false;
+                lsSet('qldm_c_locos', locos); touchCache();
                 if (seen === null) { // lần đầu trên thiết bị này: coi như đã xem hết
                     seen = {}; locos.forEach(l => { seen[l.id] = l.updatedAt || 0; }); lsSet('qldm_seen', seen);
                 }
@@ -760,21 +832,33 @@
             refs.status = db.ref(`${ROOT}/statusConfigs`);
             refs.status.on('value', snap => {
                 const v = snap.val();
-                if (!v) {
-                    statusConfigs = DEFAULT_STATUSES.map((s, i) => ({ ...s, order: i }));
-                    if (isAdmin && !seededStatuses) {
-                        seededStatuses = true;
-                        const up = {};
-                        statusConfigs.forEach(s => { up[`${ROOT}/statusConfigs/${safeKey(s.key)}`] = s; });
-                        db.ref().update(up).catch(() => {});
-                    }
-                } else {
-                    statusConfigs = Object.keys(v).map(k => v[k]).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-                }
+                statusMissing = !v;
+                statusConfigs = v ? Object.keys(v).map(k => v[k]).sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+                    : DEFAULT_STATUSES.map((s, i) => ({ ...s, order: i }));
+                seedStatuses();
+                lsSet('qldm_c_status', statusConfigs);
                 populateStatusSelects();
                 render();
                 if (!$('statusModal').classList.contains('hidden')) renderStatusList();
             });
+
+            // Tải sẵn toàn bộ nhật ký (chữ, không gồm ảnh) để xem khi mất mạng và thống kê
+            refs.hist = db.ref(`${ROOT}/histories`);
+            refs.hist.on('value', snap => {
+                histAll = snap.val() || {};
+                lsSet('qldm_c_hist', histAll); touchCache();
+                if (!$('faultModal').classList.contains('hidden')) renderFaultList();
+            }, () => {});
+
+            refs.faults = db.ref(`${ROOT}/faults`);
+            refs.faults.on('value', snap => {
+                const v = snap.val() || {};
+                faultsDenied = false;
+                faults = Object.keys(v).map(id => ({ id, name: v[id].name })).sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+                lsSet('qldm_c_faults', faults);
+                renderChips();
+                if (!$('faultModal').classList.contains('hidden')) renderFaultList();
+            }, () => { faultsDenied = true; faults = []; renderChips(); });
         }
         function stopListeners() {
             Object.values(refs).forEach(r => r && r.off());
@@ -794,7 +878,7 @@
             const s = statusConfigs.find(x => x.key === key);
             return s ? s.group : groupOfLegacy(key);
         }
-        function activeLocos() { return locos.filter(l => showDeleted || !l.deleted); }
+        function activeLocos() { return locos.filter(l => !l.deleted); }
         function naturalSort(a, b) {
             return (a.series || '').localeCompare(b.series || '', undefined, { numeric: true }) ||
                    (a.number || '').localeCompare(b.number || '', undefined, { numeric: true });
@@ -849,17 +933,15 @@
                 const histBtn = unread
                     ? `<button data-act="history" data-id="${esc(loc.id)}" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 animate-pulse">🔥 Có cập nhật mới</button>`
                     : `<button data-act="history" data-id="${esc(loc.id)}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200">📜 Lịch sử</button>`;
-                const adminBtn = !isAdmin ? '' : (loc.deleted
-                    ? `<button data-act="restore" data-id="${esc(loc.id)}" class="text-emerald-600 text-xs font-bold">Khôi phục</button>`
-                    : `<button data-act="delete" data-id="${esc(loc.id)}" class="text-red-500 text-xs font-bold">Xóa</button>`);
+                const adminBtn = !isAdmin ? '' : `<button data-act="delete" data-id="${esc(loc.id)}" class="text-red-500 text-xs font-bold">Xóa</button>`;
                 return `
-                <div class="bg-white border-l-4 ${g.border} p-4 rounded-xl shadow-sm flex flex-col justify-between ${loc.deleted ? 'opacity-50' : ''}">
+                <div class="bg-white border-l-4 ${g.border} p-4 rounded-xl shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-[11px] font-bold rounded">${esc(loc.series)}</span>
                             <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${g.badge}">${esc(loc.status)}</span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-gray-800">${esc(loc.number)}${loc.deleted ? ' <span class="text-xs text-red-500">(đã xóa)</span>' : ''}</h3>
+                        <h3 class="text-xl font-extrabold text-gray-800">${esc(loc.number)}</h3>
                         <p class="text-[11px] text-gray-500 mt-0.5">${esc(meta)}</p>
                         ${loc.note ? `<p class="text-xs text-gray-700 mt-1.5 line-clamp-2">${esc(loc.note)}</p>` : ''}
                     </div>
@@ -908,8 +990,7 @@
             const id = b.dataset.id;
             if (b.dataset.act === 'history') openHistory(id);
             else if (b.dataset.act === 'update') openUpdate(id, null, 'status');
-            else if (b.dataset.act === 'delete') softDeleteLoco(id, true);
-            else if (b.dataset.act === 'restore') softDeleteLoco(id, false);
+            else if (b.dataset.act === 'delete') softDeleteLoco(id);
         });
         document.querySelectorAll('.stat-card').forEach(card => card.addEventListener('click', () => {
             selectedCategory = card.dataset.cat;
@@ -921,17 +1002,13 @@
         $('seriesFilter').addEventListener('change', render);
         $('statusFilter').addEventListener('change', render);
 
-        // Menu
-        $('menuBtn').addEventListener('click', () => $('menuPanel').classList.toggle('hidden'));
-        $('menuPanel').addEventListener('click', e => {
+        // Thanh công cụ
+        $('toolbar').addEventListener('click', e => {
             const b = e.target.closest('[data-menu]'); if (!b) return;
-            $('menuPanel').classList.add('hidden');
             const m = b.dataset.menu;
             if (m === 'export') openExport();
             else if (m === 'status' && isAdmin) { renderStatusList(); resetStatusForm(); openModal('statusModal'); }
             else if (m === 'backup' && isAdmin) openBackup();
-            else if (m === 'cleanempty' && isAdmin) cleanEmptyHistories();
-            else if (m === 'trash' && isAdmin) { showDeleted = !showDeleted; b.textContent = showDeleted ? '🗑️ Ẩn đầu máy đã xóa' : '🗑️ Hiện đầu máy đã xóa'; render(); }
             else if (m === 'logout') { if (confirm('Đăng xuất khỏi ứng dụng?')) auth.signOut(); }
         });
 
@@ -939,6 +1016,7 @@
         //  THÊM ĐẦU MÁY
         // =====================================================================
         $('addBtn').addEventListener('click', () => {
+            if (!guardWrite()) return;
             $('newLocoNumber').value = ''; $('newLocoHint').textContent = '';
             openModal('addModal'); setTimeout(() => $('newLocoNumber').focus(), 50);
         });
@@ -956,27 +1034,69 @@
             if (!LOCO_RE.test(number)) { toast('Số hiệu không đúng định dạng (VD: D13E-716)', 'error'); return; }
             const id = safeKey(number);
             const exist = locos.find(l => l.id === id);
-            if (exist) { toast(exist.deleted ? 'Số hiệu này đang nằm trong mục đã xóa (quản trị có thể khôi phục)' : 'Số hiệu này đã tồn tại!', 'error'); return; }
+            if (exist && !exist.deleted) { toast('Số hiệu này đã tồn tại!', 'error'); return; }
+            if (exist && !isAdmin) { toast('Đầu máy này đã bị xóa, chỉ quản trị mới thêm lại được', 'error'); return; }
             const status = $('newLocoStatus').value, date = isoToday(), uid = currentUser.uid, name = userName();
             const up = {}; // thêm đầu máy mới: không tự ghi dòng nào vào lịch sử
             setLocoFields(up, id, { number, series: seriesFromNumber(number), status, lastDate: date, note: '', updatedAt: TS, updatedBy: name, updatedByUid: uid });
+            if (exist) setLocoFields(up, id, { deleted: false }); // thêm lại máy đã xóa: nhật ký cũ vẫn còn
             closeModal('addModal');
-            commit(up, '✅ Đã tạo đầu máy mới');
+            commit(up, exist ? '♻️ Đã thêm lại đầu máy, giữ nhật ký cũ' : '✅ Đã tạo đầu máy mới');
         });
 
-        function softDeleteLoco(id, del) {
+        function softDeleteLoco(id) {
             if (!isAdmin || !guardWrite()) return;
             const loc = locos.find(l => l.id === id); if (!loc) return;
-            if (del && !confirm(`Xóa đầu máy ${loc.number}? (Có thể khôi phục lại trong mục "Hiện đầu máy đã xóa")`)) return;
-            commit({ [`${ROOT}/locomotives/${id}/deleted`]: del }, del ? '🗑️ Đã chuyển vào mục đã xóa' : '♻️ Đã khôi phục đầu máy');
+            if (!confirm(`Xóa đầu máy ${loc.number}? (Muốn lấy lại: bấm "Thêm máy" và nhập đúng số hiệu này)`)) return;
+            commit({ [`${ROOT}/locomotives/${id}/deleted`]: true }, '🗑️ Đã xóa đầu máy');
         }
 
         // =====================================================================
         //  CẬP NHẬT / SỬA NHẬT KÝ
         // =====================================================================
-        // Hư hỏng thường gặp: thêm vào danh sách này, VD: ['Chảy dầu', 'Thay lọc']. Để trống thì không hiện nút.
-        const NOTE_CHIPS = [];
-        $('noteChips').innerHTML = NOTE_CHIPS.map(t => `<button type="button" data-chip="${esc(t)}" class="px-2 py-0.5 bg-gray-100 hover:bg-indigo-100 rounded-full text-[10px] text-gray-700 border">${esc(t)}</button>`).join('');
+        // Hư hỏng thường gặp: người quản trị tự nhập trong app (v6/faults)
+        function renderChips() {
+            $('noteChips').innerHTML = faults.map(f => `<button type="button" data-chip="${esc(f.name)}" class="px-2.5 py-1 bg-gray-100 hover:bg-indigo-100 rounded-full text-[11px] text-gray-700 border">${esc(f.name)}</button>`).join('');
+        }
+        const DENIED_MSG = 'Firebase chưa cho phép lưu danh sách này. Quản trị cần cập nhật Rules theo file database.rules.json mới.';
+        function faultStats(name) {
+            const key = name.normalize('NFC').toLowerCase(), by = [];
+            let total = 0;
+            locos.filter(l => !l.deleted).sort(naturalSort).forEach(l => {
+                const n = Object.values(histAll[l.id] || {}).filter(h => !h.deleted && String(h.note || '').normalize('NFC').toLowerCase().includes(key)).length;
+                if (n) { total += n; by.push({ number: l.number, n }); }
+            });
+            return { total, by: by.sort((x, y) => y.n - x.n) };
+        }
+        function renderFaultList() {
+            const rows = faults.map(f => ({ ...f, ...faultStats(f.name) })).sort((a, b) => b.total - a.total);
+            $('fList').innerHTML = faultsDenied ? `<p class="text-xs text-red-600 p-2">${DENIED_MSG}</p>`
+                : !rows.length ? '<p class="text-center text-gray-400 py-4 text-xs">Chưa có mục nào.</p>'
+                : rows.map(f => `
+                <div class="flex justify-between items-start gap-2 bg-white p-2 rounded border text-xs shadow-sm">
+                    <div class="min-w-0">
+                        <b class="text-indigo-900">${esc(f.name)}</b> <span class="text-gray-500">· ${f.total} lần</span>
+                        ${f.by.length ? `<p class="text-[11px] text-gray-500">${esc(f.by.map(x => `${x.number} (${x.n})`).join(', '))}</p>` : ''}
+                    </div>
+                    ${isAdmin ? `<button data-fdel="${esc(f.id)}" aria-label="Xóa" class="text-red-500 px-2 py-1 shrink-0">🗑️</button>` : ''}
+                </div>`).join('');
+        }
+        document.querySelectorAll('[data-faults]').forEach(b => b.addEventListener('click', () => { renderFaultList(); openModal('faultModal'); }));
+        $('fForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = $('fName').value.trim();
+            if (!isAdmin || !name || !guardWrite()) return;
+            if (faultsDenied) { toast(DENIED_MSG, 'error'); return; }
+            if (faults.some(f => f.name.toLowerCase() === name.toLowerCase())) { toast('Mục này đã có', 'error'); return; }
+            const id = db.ref(`${ROOT}/faults`).push().key;
+            commit({ [`${ROOT}/faults/${id}/name`]: name }, '✅ Đã thêm');
+            $('fName').value = '';
+        });
+        $('fList').addEventListener('click', e => {
+            const b = e.target.closest('[data-fdel]'); if (!b || !isAdmin || !guardWrite()) return;
+            const f = faults.find(x => x.id === b.dataset.fdel); if (!f || !confirm(`Xóa "${f.name}" khỏi danh sách? (Nhật ký đã ghi không bị ảnh hưởng)`)) return;
+            commit({ [`${ROOT}/faults/${f.id}`]: null }, '🗑️ Đã xóa');
+        });
         $('noteChips').addEventListener('click', e => {
             const c = e.target.closest('[data-chip]'); if (!c) return;
             const ta = $('uNote'); ta.value = (ta.value ? ta.value.replace(/[;\s]+$/, '') + '; ' : '') + c.dataset.chip;
@@ -1000,6 +1120,7 @@
         // mode 'status': đổi trạng thái đầu máy (nút trên thẻ). mode 'log': chỉ ghi/sửa nhật ký, KHÔNG đổi trạng thái.
         function openUpdate(locoId, hid, mode) {
             const loc = locos.find(l => l.id === locoId); if (!loc) return;
+            if (fromCache) { guardWrite(); return; }
             activeLocoId = locoId; editingHistId = hid; updMode = hid ? 'log' : (mode || 'status');
             const logMode = updMode === 'log';
             $('uStatusWrap').classList.toggle('hidden', logMode);
@@ -1062,13 +1183,15 @@
             });
         }
 
-        // Cập nhật đầu máy theo bản ghi mới nhất còn hiệu lực
-        function recomputeLocoUpdates(id, list) {
-            const up = {}, latest = sortHist(list.filter(h => !h.deleted), false)[0], loc = locos.find(l => l.id === id);
-            if (latest && loc && ((loc.lastDate || '') !== (latest.date || '') || (loc.note || '') !== (latest.note || ''))) {
-                // Chỉ đồng bộ ngày + ghi chú gần nhất; trạng thái chỉ đổi bằng nút "Đổi trạng thái" trên thẻ
-                setLocoFields(up, id, { lastDate: latest.date || '', note: latest.note || '', updatedAt: TS, updatedBy: userName(), updatedByUid: currentUser.uid });
-            }
+        // Chỉ đồng bộ thẻ đầu máy khi thẻ đang hiển thị đúng bản ghi vừa sửa / xóa (prev).
+        // Trạng thái chỉ đổi bằng nút "Đổi trạng thái" trên thẻ.
+        function recomputeLocoUpdates(id, list, prev) {
+            const up = {}, loc = locos.find(l => l.id === id);
+            if (!loc || !prev || prev.status !== loc.status || (loc.note || '') !== (prev.note || '') || (loc.lastDate || '') !== (prev.date || '')) return up;
+            // chỉ lấy lại nội dung của bản ghi cùng cấp hiện tại, tránh hiện lỗi của cấp cũ
+            const latest = sortHist(list.filter(h => !h.deleted && h.status === loc.status), false)[0];
+            const next = latest ? { lastDate: latest.date || '', note: latest.note || '' } : { note: '' };
+            if (Object.keys(next).some(k => (loc[k] || '') !== next[k])) setLocoFields(up, id, { ...next, updatedAt: TS, updatedBy: userName(), updatedByUid: currentUser.uid });
             return up;
         }
 
@@ -1085,7 +1208,7 @@
                 // Đổi cấp: chỉ cập nhật đầu máy, KHÔNG ghi gì vào lịch sử
                 if (status === loc.status) { toast('Hãy chọn cấp trạng thái khác với cấp hiện tại', 'error'); return; }
                 const upS = {};
-                setLocoFields(upS, activeLocoId, { status, lastDate: date, updatedAt: TS, updatedBy: userName(), updatedByUid: currentUser.uid });
+                setLocoFields(upS, activeLocoId, { status, lastDate: date, note: '', updatedAt: TS, updatedBy: userName(), updatedByUid: currentUser.uid });
                 closeModal('updateModal');
                 commit(upS, '✅ Đã đổi trạng thái');
                 return;
@@ -1112,7 +1235,7 @@
                 if (img.action === 'set') { up[base + '/hasImage'] = true; up[`${ROOT}/images/${editingHistId}`] = img.data; }
                 else if (img.action === 'remove') { up[base + '/hasImage'] = false; up[`${ROOT}/images/${editingHistId}`] = null; }
                 const next = histList.map(h => h.id === editingHistId ? { ...h, date, team, note } : h);
-                Object.assign(up, recomputeLocoUpdates(activeLocoId, next));
+                Object.assign(up, recomputeLocoUpdates(activeLocoId, next, editing));
             }
             rememberTeam(team);
             closeModal('updateModal');
@@ -1127,6 +1250,7 @@
             activeLocoId = id; markSeen(id); render();
             $('hTitle').textContent = `Lịch sử ${loc.number}`;
             histList = []; renderHistory();
+            histList = Object.keys(histAll[id] || {}).map(k => ({ id: k, ...histAll[id][k] })); renderHistory();
             detachHist();
             histRef = db.ref(`${ROOT}/histories/${id}`);
             histRef.on('value', snap => {
@@ -1176,13 +1300,14 @@
             if (!confirm('Xóa bản ghi nhật ký này?')) return;
             const up = { [`${ROOT}/histories/${activeLocoId}/${hid}/deleted`]: true, [`${ROOT}/histories/${activeLocoId}/${hid}/deletedBy`]: userName() };
             const next = histList.map(x => x.id === hid ? { ...x, deleted: true } : x);
-            Object.assign(up, recomputeLocoUpdates(activeLocoId, next));
+            Object.assign(up, recomputeLocoUpdates(activeLocoId, next, h));
             commit(up, '🗑️ Đã xóa bản ghi');
         }
         function viewImage(hid) {
             const im = $('fullImg'), info = $('fullImgInfo');
             im.classList.add('hidden'); info.classList.remove('hidden'); info.textContent = 'Đang tải ảnh…';
             openModal('imageModal');
+            if (!isOnline) info.textContent = 'Ảnh cần có mạng mới xem được.';
             db.ref(`${ROOT}/images/${hid}`).once('value').then(s => {
                 const d = s.val();
                 if (typeof d === 'string' && d.startsWith('data:image/')) { im.src = d; im.classList.remove('hidden'); info.classList.add('hidden'); }
@@ -1214,7 +1339,7 @@
         }
         $('sList').addEventListener('click', e => {
             const b = e.target.closest('[data-sact]'); if (!b) return;
-            const s = statusConfigs.find(x => x.key === b.dataset.key); if (!s) return;
+            const s = statusConfigs.find(x => x.key === b.dataset.key); if (!s || !guardWrite()) return;
             if (b.dataset.sact === 'edit') {
                 $('sEditing').value = s.key; $('sKey').value = s.key; $('sKey').readOnly = true; // không đổi tên mã để khỏi mồ côi dữ liệu
                 $('sDesc').value = s.desc || ''; $('sGroup').value = s.group; $('sSubmit').textContent = '💾 Lưu';
@@ -1227,7 +1352,7 @@
         });
         $('sForm').addEventListener('submit', e => {
             e.preventDefault();
-            if (!isAdmin) return;
+            if (!isAdmin || !guardWrite()) return;
             const key = $('sKey').value.trim(), editing = $('sEditing').value;
             if (!key) return;
             if (!editing && statusConfigs.some(s => s.key.toLowerCase() === key.toLowerCase())) { toast('Mã trạng thái này đã tồn tại!', 'error'); return; }
@@ -1289,7 +1414,7 @@
             try {
                 const histMap = {};
                 if (mode !== 'latest') {
-                    const v = (await db.ref(`${ROOT}/histories`).once('value')).val() || {};
+                    const v = fromCache ? histAll : (await db.ref(`${ROOT}/histories`).once('value')).val() || {};
                     Object.keys(v).forEach(id => { histMap[id] = Object.keys(v[id]).map(k => ({ id: k, ...v[id][k] })); });
                 }
                 const grouped = buildGroupedRows(target, histMap, from, to);
@@ -1326,7 +1451,7 @@
         });
 
         // =====================================================================
-        //  GHI DỮ LIỆU / DỌN NHẬT KÝ (quản trị)
+        //  GHI DỮ LIỆU KHÔI PHỤC (quản trị)
         // =====================================================================
         // Ghi 1 gói. Với dữ liệu bản cũ: ẩn (xóa mềm) các bản ghi do lần chuyển trước tạo bằng mã theo vị trí (_m0000...)
         // để không bị trùng với bản ghi mới tạo theo nội dung.
@@ -1341,26 +1466,6 @@
                 });
             }
             return db.ref().update(ch.updates);
-        }
-        // Ẩn (xóa mềm) các nhật ký không có nội dung và không có ảnh - do cách ghi cũ tạo ra mỗi lần đổi cấp
-        async function cleanEmptyHistories() {
-            if (!isAdmin) return;
-            try {
-                const all = (await db.ref(`${ROOT}/histories`).once('value')).val() || {};
-                const paths = [];
-                Object.keys(all).forEach(id => Object.keys(all[id]).forEach(hid => {
-                    const h = all[id][hid];
-                    if (h && !h.deleted && !h.hasImage && ['', 'Khởi tạo đầu máy', 'Khởi tạo đầu máy mới', 'Khởi tạo ban đầu', 'Thay đổi trạng thái trực tiếp'].includes(String(h.note || '').trim())) paths.push(`${ROOT}/histories/${id}/${hid}`);
-                }));
-                if (!paths.length) { toast('Không có nhật ký trống nào cần dọn'); return; }
-                if (!confirm(`Tìm thấy ${paths.length} nhật ký trống hoặc tự sinh ("Khởi tạo đầu máy"...). Ẩn tất cả? (Không ảnh hưởng trạng thái đầu máy)`)) return;
-                for (let i = 0; i < paths.length; i += 200) {
-                    const up = {};
-                    paths.slice(i, i + 200).forEach(p => { up[p + '/deleted'] = true; up[p + '/deletedBy'] = 'Dọn nhật ký trống'; });
-                    await db.ref().update(up);
-                }
-                toast(`✅ Đã ẩn ${paths.length} nhật ký trống`);
-            } catch (err) { toast('Dọn thất bại: ' + err.message, 'error'); }
         }
         // =====================================================================
         //  SAO LƯU / KHÔI PHỤC JSON (quản trị)
@@ -1387,12 +1492,13 @@
 
         $('bkRunBtn').addEventListener('click', async () => {
             if (!isAdmin) return;
+            if (!isOnline) { toast('Cần có mạng để sao lưu', 'error'); return; }
             const btn = $('bkRunBtn'); btn.disabled = true; btn.textContent = 'Đang đọc dữ liệu…';
             try {
                 const withImg = $('bkImages').checked;
                 const get = p => db.ref(`${ROOT}/${p}`).once('value').then(s => s.val() || {});
-                const [l, h, s, im] = await Promise.all([get('locomotives'), get('histories'), get('statusConfigs'), withImg ? get('images') : Promise.resolve({})]);
-                const data = { app: 'qldm', schema: 1, version: '6.0', exportedAt: new Date().toISOString(), exportedBy: userName(), includesImages: withImg, locomotives: l, histories: h, statusConfigs: s, images: im };
+                const [l, h, s, im, fa] = await Promise.all([get('locomotives'), get('histories'), get('statusConfigs'), withImg ? get('images') : Promise.resolve({}), get('faults').catch(() => ({}))]);
+                const data = { app: 'qldm', schema: 1, version: '6.0', exportedAt: new Date().toISOString(), exportedBy: userName(), includesImages: withImg, locomotives: l, histories: h, statusConfigs: s, images: im, faults: fa };
                 const d = new Date(), stamp = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}`;
                 const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
                 const a = document.createElement('a'); a.href = url; a.download = `QLDM_SaoLuu_${stamp}.json`;
@@ -1424,7 +1530,7 @@
             $('bkRestoreBtn').disabled = (s.locos + s.histories) === 0;
         });
         $('bkRestoreBtn').addEventListener('click', async () => {
-            if (!isAdmin || !bkPlan) return;
+            if (!isAdmin || !bkPlan || !guardWrite()) return;
             if (!confirm('Khôi phục dữ liệu từ file này? Các mục trùng sẽ bị ghi đè theo file, mục khác được giữ nguyên.')) return;
             $('bkRestoreBtn').disabled = true; $('bkFile').disabled = true;
             const total = bkPlan.chunks.length; let done = 0, fail = 0, log = '';
